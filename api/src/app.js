@@ -2,6 +2,7 @@ import "dotenv/config";
 import express from "express";
 import cors from "cors";
 import authRoutes from "./routes/authRoutes.js";
+import postRoutes from "./routes/postRoutes.js";
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -14,8 +15,8 @@ app.get("/", (req, res) => {
   res.json({ message: "Blog API is running!" });
 });
 
-// Mount Auth Routes
 app.use("/auth", authRoutes);
+app.use("/posts", postRoutes);
 
 app.use((err, req, res, next) => {
   console.error(err.stack);
